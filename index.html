@@ -1,62 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quattro Ink | Personal Writing Space</title>
-    <style>
-        body {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            background-color: #faf9f6;
-            color: #2c2c2c;
-            line-height: 1.8;
-            max-width: 680px;
-            margin: 80px auto;
-            padding: 0 24px;
-        }
-        h1 {
-            font-size: 2em;
-            font-weight: normal;
-            letter-spacing: 1px;
-            color: #1a1a1a;
-            margin-bottom: 10px;
-        }
-        blockquote {
-            border-left: 3px solid #8c7b65;
-            padding-left: 20px;
-            margin: 35px 0;
-            font-style: italic;
-            font-size: 1.25em;
-            color: #1a1a1a;
-        }
-        .intro {
-            font-size: 1.1em;
-            color: #4a4a4a;
-            margin-top: 30px;
-        }
-        hr {
-            border: 0;
-            border-top: 1px solid #e0dcd3;
-            margin: 40px 0;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quattro Ink | Personal Writing Space</title>
+  <style>
+    :root {
+      --bg-color: #faf9f6;
+      --card-bg: #ffffff;
+      --text-main: #222222;
+      --text-muted: #5f6368;
+      --accent-tea: #8b5a2b;
+      --accent-tea-hover: #6f451e;
+      --border-light: #e8e6e1;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* 顶部极简导航栏 */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* 头部诗句与宣言区 */
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .poem {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #333333;
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    .intro-text {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* 四大版块卡片网格 */
+    .grid-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .section-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-tea);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      margin: 0 0 10px 0;
+    }
+
+    .section-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0 0 18px 0;
+    }
+
+    .card-link-hint {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* 交流、预约与打赏专区 */
+    .support-box {
+      background: #f4f1ea;
+      border-radius: 14px;
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid #e6dfd3;
+    }
+
+    .support-box h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      margin: 0 0 12px 0;
+    }
+
+    .support-box p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    .tea-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent-tea);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .tea-button:hover {
+      background-color: var(--accent-tea-hover);
+      transform: scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: #888888;
+    }
+  </style>
 </head>
 <body>
 
-    <h1>Quattro Ink</h1>
+  <div class="container">
+    <!-- 顶部导航 -->
+    <nav>
+      <a href="#" class="brand-logo">Quattro Ink</a>
+      <div class="nav-links">
+        <a href="#essays">Essays &amp; Life</a>
+        <a href="#prose">Childhood Prose</a>
+        <a href="#mentorship">Study Methods</a>
+        <a href="#scripts">Scripts &amp; Concepts</a>
+        <a href="#support">Contact &amp; Tea</a>
+      </div>
+    </nav>
 
-    <blockquote>
-        Face forward for the light,<br>
-        Find fortune in the gold,<br>
-        Feel faith at every height,<br>
+    <!-- 品牌诗句与宣言 -->
+    <header>
+      <h1>Quattro Ink</h1>
+      <div class="poem">
+        Face forward for the light,<br />
+        Find fortune in the gold,<br />
+        Feel faith at every height,<br />
         Free the force within to unfold.
-    </blockquote>
+      </div>
+      <p class="intro-text">
+        Welcome to my personal writing space—featuring bilingual parenting essays, childhood prose, structured study methods, and original screenplays.<br />
+        欢迎来到我的文字空间。不灌鸡汤，记录务实的生活逻辑、不完美妈妈的育儿手记、童年散文、学习方法与剧作创意。
+      </p>
+    </header>
 
-    <hr>
+    <!-- 四大核心版块入口 -->
+    <main class="grid-sections">
+      <!-- 版块一：育儿随笔与家庭日常 -->
+      <a href="#essays" class="section-card" id="essays">
+        <div>
+          <div class="section-tag">01 · Parenting &amp; Daily Life</div>
+          <h2>Essays &amp; Vlog | 烟火与成长手记</h2>
+          <p>
+            Bilingual reflections on raising two opposite sisters (Zoey &amp; Freyja), natural math &amp; character learning, and everyday healthy family life filmed by Dad.<br />
+            记录两姐妹的日常烟火、自然数感与汉字启蒙、边界管理，以及爸爸掌镜的真实家庭生活视频。
+          </p>
+        </div>
+        <span class="card-link-hint">Read &amp; Watch / 阅读与观看 &rarr;</span>
+      </a>
 
-    <p class="intro">
-        Welcome to my personal writing space, featuring my original articles and fiction.
-    </p>
+      <!-- 版块二：童年回忆散文 -->
+      <a href="#prose" class="section-card" id="prose">
+        <div>
+          <div class="section-tag">02 · Memory &amp; Roots</div>
+          <h2>Childhood &amp; Prose | 时光与童年散文</h2>
+          <p>
+            Stories from a 1990 starry courtyard, mountain walks, and early sparks of questioning standard answers that shaped my life and work.<br />
+            1990年夏夜星空下的求学萌芽、故乡列车与童年往事，追溯独立思考与生活底色的源头。
+          </p>
+        </div>
+        <span class="card-link-hint">Explore Prose / 阅读散文 &rarr;</span>
+      </a>
+
+      <!-- 版块三：精准三科学习方法辅导（线上/线下） -->
+      <a href="#mentorship" class="section-card" id="mentorship">
+        <div>
+          <div class="section-tag">03 · Study Methods &amp; Mentorship</div>
+          <h2>Study Methods | 学科方法与思维辅导</h2>
+          <p>
+            1-on-1 online &amp; offline method diagnostics focusing on <strong>Elementary Math</strong>, <strong>K–12 Chinese (Reading &amp; Writing)</strong>, and <strong>Ethics &amp; Rule of Law (道法)</strong>.<br />
+            专注小学数学逻辑建模、小初高语文阅读与写作底层拆解、初高中道法结构化答题法（支持线上/线下方法指导）。
+          </p>
+        </div>
+        <span class="card-link-hint">Book a Session / 预约方法诊断 &rarr;</span>
+      </a>
+
+      <!-- 版块四：影视剧本与商业策划 -->
+      <a href="#scripts" class="section-card" id="scripts">
+        <div>
+          <div class="section-tag">04 · Creative Portfolio</div>
+          <h2>Scripts &amp; Concepts | 剧作与商业创意</h2>
+          <p>
+            Original film &amp; TV screenplay loglines, selected scenes, and commercial event concepts. Full scripts &amp; decks available upon request.<br />
+            原创电影/电视剧本故事梗概、精彩片段及商业活动策划框架，欢迎制片人与品牌方垂询合作。
+          </p>
+        </div>
+        <span class="card-link-hint">View Portfolio / 查看作品集 &rarr;</span>
+      </a>
+    </main>
+
+    <!-- 交流、预约与打赏区块 -->
+    <section class="support-box" id="support">
+      <h3>Stay Connected, Book Mentorship &amp; Support ☕🍵</h3>
+      <p>
+        No paywalls here—just real life and honest reflections shared freely. Feel free to email me for 1-on-1 study method consultations, script/creative collaborations, or just to say hello. (Tea tip jar coming soon!)<br />
+        欢迎通过邮件预约学习方法辅导、洽谈剧作与商业创意合作，或分享你的阅读感悟（“请喝茶”打赏通道即将上线）。
+      </p>
+      <!-- 请将下方的 your-new-email@gmail.com 替换为你刚注册的专用 Gmail 邮箱 -->
+      <a href="mailto:your-new-email@https://gmail.com" class="tea-button">
+        <span>✉️</span>
+        <span>Email Helen / 写信联系与预约</span>
+      </a>
+    </section>
+
+    <footer>
+      &copy; 2026 Quattro Ink · Written by Helen He. All rights reserved.
+    </footer>
+  </div>
 
 </body>
 </html>
